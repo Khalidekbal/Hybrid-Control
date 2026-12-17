@@ -1,0 +1,1 @@
+pidB cpld20: catches 29 in 10 runs, rigs holding >=10 s 18/30, time balanced median 1%, E-stop 0

@@ -1,0 +1,1 @@
+pidC cpld25: catches 43 in 10 runs, rigs holding >=10 s 21/30, time balanced median 2%, E-stop 0

@@ -1,0 +1,1 @@
+lqr5 cpld25: catches 33 in 10 runs, rigs holding >=10 s 24/30, time balanced median 18%, E-stop 0

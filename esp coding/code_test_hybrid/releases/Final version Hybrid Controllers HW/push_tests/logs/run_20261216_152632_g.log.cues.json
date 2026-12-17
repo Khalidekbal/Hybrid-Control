@@ -1,0 +1,26 @@
+{
+ "t_capture_pc": 1797427597.0794427,
+ "t_g_pc": 1797427592.3436527,
+ "dry": false,
+ "pushes": [
+  {
+   "n": 1,
+   "t_rel_s": 15.004,
+   "state": "STABILIZE",
+   "cued": true
+  },
+  {
+   "n": 2,
+   "t_rel_s": 30.013,
+   "state": "STABILIZE",
+   "cued": true
+  },
+  {
+   "n": 3,
+   "t_rel_s": 45.003,
+   "state": "STABILIZE",
+   "cued": true
+  }
+ ],
+ "stop_s": 60.0
+}

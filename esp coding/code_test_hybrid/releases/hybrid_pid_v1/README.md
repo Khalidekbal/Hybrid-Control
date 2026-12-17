@@ -1,0 +1,57 @@
+# hybrid_pid_v1 — saved 16 Dec 2026, 11:04 (PID setting D, changes 22 + 23)
+
+**Best run: d2** (`test_d2_best_run.log`): caught at 9.2 s on the first try, held 51.0 s until stopped,
+pendulum rms 1.18 deg, arm mean +0.32 deg (rms 5.6), settle 0.87 s.
+
+Same binary as hybrid_pp_v1 for keys 1 (LQR = hybrid_v4) and 2 (pole placement PP v1), plus a working
+PID on key 3. **The board starts in LQR: press `3` after every reset (after `z`)** and check the reply
+`Stabilizer: PID (arm PID + pend PD) KP_ARM -1.20 KD_ARM -1.20 KI_ARM -0.60 KP_PEN 22.00 KD_PEN 2.20`;
+the capture line then says "(PID)".
+
+## Control law (key 3)
+After the 20 ms pendulum predictor (same as LQR/PP):
+```
+xi += th0*dt               (clamped to +/-1.0 rad*s; not updated while saturated or in the arm soft-limit zone;
+                            reset at capture, on b, and on a mode change)
+u  = -(KP_ARM*th0 + KD_ARM*dth0 + KP_PEN*th1 + KD_PEN*dth1 + KI_ARM*xi)
+   KP_PEN 22, KD_PEN 2.2 (pendulum PD)   KP_ARM -1.2, KD_ARM -1.2, KI_ARM -0.6 (arm PID)
+```
+then the 5.2 V dead-band compensation, the arm soft limit, and the safety layer (75 deg brake,
+85 deg cutoff, E-stop), all unchanged.
+
+## Design notes (for the report)
+- **Sign fix.** The old PID code was the LQR law with every sign reversed: on the linear model, a 4-state pole at
+  +60 rad/s. The law now has the same sign convention as the LQR and pole placement.
+- **Why the integral is on the arm, not the pendulum.** On a Furuta pendulum the quantity
+  dth1 + bp*th1 - w0^2*int(th1) - Kp*dth0 is constant for any motor input, so the 5-state model with
+  int(th1) has controllability rank 4: that integral cannot be moved by the controller. Its only steady
+  effect is an arm offset (KI 10: about +10 deg after a typical catch), and with a pendulum zero error it ramps
+  to its clamp. The integral of the arm angle is controllable (rank 5). It removes the arm offset that a
+  pendulum zero error b causes through the P gains (KP_PEN*b/|KP_ARM|, e.g. 0.3 deg -> +4..5 deg of arm).
+  Rig: arm mean -0.05 / +0.32 / +0.68 deg in d1-d3 (PP v1 p1-p3: +3.1..+8.3 deg).
+- **Gains.** Successive loop closure: the pendulum PD alone leaves an unstable real pole (+1.6 rad/s) and
+  a pole at 0, the arm walking away, so an arm loop with negative gains is required. P/D gains start from
+  the rig-tuned LQR v4 values; KI_ARM -0.6 moves the slowest pole from 0 to -0.65 rad/s (real, ~1.5 s) without
+  changing the 1.5 Hz loop mode; KP_ARM was then lowered -1.5 -> -1.2 because the integral now centers the arm
+  (linear full-loop damping of the 1.5 Hz mode 0.45 -> 0.48). Linear check of the full firmware loop
+  (15/20/25 ms lag, filter, predictor, integrator; Bu/a +/-25%, coupling +/-15%, w0sq +/-5%): stable for
+  motor gain +/-25%; unstable only at 25 ms lag corners (24/243, the same as the LQR). `pid_design.py`,
+  `pid_scan.py`, `pid_arm_scan.py` (need `pp_design.py` beside them). These are model results, not hardware.
+- Rig simulator (simulation only, 30 rigs, holding >= 10 s at 15/20/25 ms): this setting 21/21/22, LQR v4 21/21/24.
+
+## Rig results (all g 60 s, 16 Dec 2026)
+| Run | Log | First catch | Holds | After 2 s |
+|---|---|---|---|---|
+| d1 | test_d1_run.log | 9.7 s, held | 50.5 s until stopped | pend rms 1.91, arm mean -0.05 rms 7.4, wobble 1.44 Hz, slow growth |
+| **d2 (best)** | test_d2_best_run.log | 9.2 s, held | 51.0 s until stopped | pend rms 1.18, arm mean +0.32 rms 5.6, 1.22 Hz, slow growth after 40 s |
+| d3 | test_d3_run.log | 3.2 s, held | 35.4 s (lost at arm 50 deg), re-caught at 49.5 s, held 10.9 s until stopped | stretch 1 pend rms 3.84, growing |
+
+Earlier PID setting A (KP_ARM -1.5), same session: holds 3.0, 1.4, 25.5, 23.9 s (q2-q4); q1 (02:20) 35.5 s.
+Open issue: a 1.2-1.5 Hz arm+pendulum wobble that grows slowly in every hold (also seen with LQR/PP on some days).
+LQR/PP were not run on the same day as d1-d3 (user: PID only), so cross-controller comparisons are across days.
+
+## Flash
+```
+python -m esptool --chip esp32 -p COM5 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_size 2MB --flash_freq 40m 0x1000 bootloader.bin 0x8000 partition-table.bin 0x10000 code_test_hybrid.bin
+```
+Or copy `main.c` to `main/main.c` and `idf.py build` / `idf.py -p COM5 flash`.

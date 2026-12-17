@@ -1,0 +1,53 @@
+# ---- Only the final project and the firmware are published (whitelist) ----
+/*
+!/.gitignore
+!/README.md
+!/FURUTA_FINAL_CLEAN/
+!/esp coding/
+/esp coding/*
+!/esp coding/code_test_hybrid/
+
+# ---- MATLAB / Simulink generated files ----
+slprj/
+*_ert_rtw/
+*.slxc
+*.asv
+*.autosave
+*.mexw64
+*.bak
+*.bak_*
+*.bak_lqi
+*.bak_pp2
+*.original
+codegen/
+sccprj/
+
+# build outputs in the MATLAB project folders (the saved builds under Rig/releases are kept)
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/*.bin
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/*.elf
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/*.map
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/Rig/*.bin
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/Rig/*.elf
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/Rig/*.map
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/Rig/hardware/*.bin
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/Rig/hardware/*.elf
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/Rig/hardware/*.map
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/Parameter-Estimation.zip
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/Rig/results/hw_session/cmd.txt
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/Rig/results/hw_session/status.txt
+/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/Rig/results/*console*.txt
+
+# ---- ESP-IDF ----
+/esp coding/code_test_hybrid/build/
+/esp coding/code_test_hybrid/.cache/
+/esp coding/code_test_hybrid/backup/
+/esp coding/code_test_hybrid/tools/logs/
+/esp coding/code_test_hybrid/sdkconfig.old
+__pycache__/
+*.pyc
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
