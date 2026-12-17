@@ -311,3 +311,11 @@ harmless only while no SPI/I2C/Serial1 block is in the model — keep it that wa
   (sim one + dashboard, sim all, designs, live dashboard, flash, replay best runs, open models). run_all(3) tested.
 - furuta_dashboard(S) now accepts the run_rig_sim struct directly (tested). design_lqr compares with the fixed
   main.c K (it had compared C.K_LQR with itself after v2).
+
+## M1.28 GitHub submission (17 Dec)
+- The original team run_all.m had been overwritten by the new menu run_all.m (M1.27). Restored from
+  "FURUTA_FINAL_CLEAN (2).zip" (14 Dec) as run_all_torque_models.m; run_all option 8 runs it;
+  README_START_HERE.md updated.
+- Repository github.com/Khalidekbal/Hybrid-Control (main): root README.md, whitelist .gitignore
+  (final MATLAB project + ESP-IDF firmware; no lectures/course PDFs, old copies, zips, build outputs,
+  raw serial logs). First commit cf70b26.
