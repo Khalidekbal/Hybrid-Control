@@ -56,8 +56,6 @@ Furuta_Clean/2_MATLAB_Final/                FINAL PROJECT (start here)
 ├─ Modeling_and_Linearization/  CAD model, linearization, parameter estimation, first designs
 └─ Report/                      scripts, data and figures of the report
 
-FURUTA_FINAL_CLEAN/                         earlier version of the MATLAB project (kept for reference)
-
 esp coding/code_test_hybrid/                ESP-IDF firmware (C), the reference implementation
 │  main/main.c                  controllers, swing-up, safety (proven on the rig first)
 │  TUNING_LOG.md                every firmware change and rig run
