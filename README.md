@@ -13,67 +13,58 @@ This is a rotary inverted pendulum (Furuta pendulum), modelled, controlled and r
 
 ---
 
+## Start here
+
+**The final project is [`Furuta_Clean/2_MATLAB_Final`](Furuta_Clean/2_MATLAB_Final).** Open that folder in MATLAB and run `run_all.m`. It is the only file you need to start.
+
+```matlab
+cd('<repo>/Furuta_Clean/2_MATLAB_Final')
+run_all            % set-up, prints the gains, then a menu
+```
+
+| Menu | What it does |
+|---|---|
+| 1 | Simulate one controller and watch it in the dashboard (SIMULATION) |
+| 2 | Simulate all three controllers, table (SIMULATION) |
+| 3 | Show the LQR and PP designs (gains, poles) |
+| 4 | **Live dashboard on the rig** |
+| 5 | Load the program onto the ESP32 |
+| 6 | Replay the best rig runs |
+| 7 | Open the two main Simulink models (simulation and ESP32) |
+| 8 | Settling time and specs, simulation against hardware |
+
+Every step is also explained in **[HOW_TO_RUN_MANUALLY.md](Furuta_Clean/2_MATLAB_Final/HOW_TO_RUN_MANUALLY.md)**.
+
+Requirements: MATLAB **R2026a** with Simulink, Stateflow, Simscape, Simscape Multibody, Simscape Electrical, Control System Toolbox and Embedded Coder. For the hardware also the **Simulink Support Package for Arduino Hardware** (ESP32).
+
 ## Repository layout
 
 ```
-FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/      MATLAB / Simulink project (start here)
-│  run_all.m                    one entry point: set-up + menu (simulate, design, dashboard, flash, replay)
-│  HOW_TO_RUN_MANUALLY.md       step-by-step guide without any helper scripts
-│  README_PID_AND_RUBRIC_CHECK.md   PID review + rubric checklist and status
+Furuta_Clean/2_MATLAB_Final/                FINAL PROJECT (start here)
+│  run_all.m                    the one file to run: set-up + menu
+│  HOW_TO_RUN_MANUALLY.md, HARDWARE_COMMANDS.md   step-by-step guides
 │  MATLAB_LOG.md                log of every change and every rig / simulation run
-│
-├─ Rig/                         rig-matched work (fitted plant, volt controllers, HIL, dashboard)
-│  ├─ params/furuta_rig_params.m    all numbers: plant fit, gains, swing-up, safety limits
-│  ├─ plant/                    Simscape plant (DC motor + arm + pendulum)
-│  ├─ controller/               furuta_ctrl_lib.slx (Stateflow supervisor + LQR/PP/PID + swing-up),
+├─ Simple_Simulation/           furuta_simple_sim_hbridge.slx: the complete simulation in one file
+├─ Rig/
+│  ├─ hardware/                 furuta_esp32.slx (complete ESP32 program), furuta_dashboard.m,
 │  │                            design_lqr.m, design_pp.m
-│  ├─ sim/                      closed-loop simulation furuta_rig_sim.slx, run_rig_sim.m
-│  ├─ validation/               plant vs equations, plant vs rig logs
-│  ├─ hardware/                 furuta_esp32.slx (ESP32 target, external mode), encoder driver src/
-│  ├─ dashboard/                furuta_dashboard.m (live + replay, digital twin)
-│  ├─ analysis/                 run statistics, controller studies
-│  ├─ releases/                 saved builds: LQR_v2_20261217, PP_v2_20261217 (build, sources, runs, README)
-│  └─ results/                  rig runs (hw_session/*.mat), simulation logs, plots
-│
-├─ Base_Model/, Linearization_Stability/, Torque_Input_Controllers/,
-│  Energy_Swing_Up/, Hybrid_Stateflow/, Parameter-Estimation/
-│                               first design phase: torque-input models, linearisation,
-│                               PP/LQR design, energy swing-up (run_all_torque_models.m)
-└─ CAD/                         STEP files
+│  ├─ params/furuta_rig_params.m    all numbers: plant fit, gains, swing-up, safety limits
+│  ├─ plant/, validation/       plant model and its checks against equations and rig logs
+│  ├─ results/hw_session/       recorded rig runs
+│  └─ releases/                 dated builds
+├─ Controller_Specs_Simulation_vs_Hardware/   settling times and specs (Excel, data, figures)
+├─ Modeling_and_Linearization/  CAD model, linearization, parameter estimation, first designs
+└─ Report/                      scripts, data and figures of the report
 
-esp coding/code_test_hybrid/                ESP-IDF firmware (C) — the reference implementation
+FURUTA_FINAL_CLEAN/                         earlier version of the MATLAB project (kept for reference)
+
+esp coding/code_test_hybrid/                ESP-IDF firmware (C), the reference implementation
 │  main/main.c                  controllers, swing-up, safety (proven on the rig first)
 │  TUNING_LOG.md                every firmware change and rig run
 │  releases/                    versioned firmware binaries + README with the flash command
 │  sim_test/                    host-side simulation of main.c
 └─ tools/                       serial console and run tools (Python)
 ```
-
----
-
-## Quick start
-
-Requirements:
-- MATLAB **R2026a** with Simulink, Simscape, Simscape Multibody, Stateflow, the Control System Toolbox and Embedded Coder.
-- For the hardware: the **Simulink Support Package for Arduino Hardware** (ESP32).
-
-```matlab
-cd('<repo>/FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN')
-run_all            % set-up, prints the gains, then a menu
-```
-
-| Menu | What it does |
-|---|---|
-| 1 | Simulate one controller and watch it in the dashboard |
-| 2 | Simulate all three controllers (table) |
-| 3 | Show the LQR and PP designs (gains, poles) |
-| 4 | **Live dashboard on the rig** |
-| 5 | Flash the controller to the ESP32 |
-| 6 | Replay the best rig runs |
-| 7 | Open the Simulink models |
-| 8 | Rebuild and validate the first-phase torque models |
-
-Every step is also explained in **[HOW_TO_RUN_MANUALLY.md](FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/HOW_TO_RUN_MANUALLY.md)**, including how to run them by hand.
 
 ---
 
@@ -88,7 +79,7 @@ Every step is also explained in **[HOW_TO_RUN_MANUALLY.md](FURUTA_FINAL_CLEAN/FU
 | Emergency stop | GPIO 23, input with pull-up, HIGH = stop |
 | Control rate | 200 Hz (5 ms) |
 
-The encoders are read by the same quadrature decoder as the ESP-IDF firmware (`Rig/hardware/src/furuta_enc.cpp`: pull-ups, interrupts on both edges, transition table). The stock Arduino encoder block has no pull-ups and froze the open-collector pendulum encoder.
+The encoders are read by the same quadrature decoder as the ESP-IDF firmware (inside `furuta_esp32.slx`: pull-ups, interrupts on both edges, transition table). The stock Arduino encoder block has no pull-ups and froze the open-collector pendulum encoder.
 
 ---
 
@@ -111,10 +102,10 @@ The motor and arm, above the motor dead band (`Rig/params/furuta_rig_params.m`):
 
 All controllers output motor volts at 200 Hz. They share:
 - a 20 ms pendulum predictor;
-- dead-band compensation;
+- dead-band compensation: 5.2 V on the ESP32; 5.8 V (LQR, PID) or 5.9 V (PP) in the simulation;
 - the safety limits below.
 
-The gains are in `Rig/params/furuta_rig_params.m`. The design scripts are in `Rig/controller/`.
+The gains are in `Rig/params/furuta_rig_params.m`. The design scripts are in `Rig/hardware/`.
 
 | Key | Controller | Design | Gains (u = −(K·x + Ki·∫θ0), x = [θ0 θ̇0 θ1 θ̇1]) |
 |---|---|---|---|
@@ -124,7 +115,7 @@ The gains are in `Rig/params/furuta_rig_params.m`. The design scripts are in `Ri
 
 **Why the arm integral (v2):** without it, a 1° error in the pendulum zero left the arm about 15° off centre (K3/|K1|). On the rig that was +6° to +30°, which pushed the arm into the 50° fallback. The v1 gains (from the ESP-IDF firmware) are listed in the release READMEs.
 
-### Hybrid supervisor (Stateflow, `furuta_ctrl_lib.slx`)
+### Hybrid supervisor (Stateflow, inside both models)
 
 ```
 IDLE ──go──▶ SWINGUP ──capture──▶ STABILIZE
@@ -150,24 +141,20 @@ These limits are the same in simulation and on hardware:
 
 **RIG** = measured on the real pendulum with the Simulink build on the ESP32. **SIMULATION** = the Simscape model. They are never mixed.
 
-RIG, Simulink build. Statistics are for the hold, after its first second.
+Median of all runs with the final gains. SIMULATION: 5 runs per controller. RIG: 3 LQR, 2 PP and 2 PID runs.
 
-| Run | Catch | Hold | Pendulum rms | Arm mean | Arm rms |
-|---|---|---|---|---|---|
-| LQR v1 (sl_lqr_r2) | 35.8 s | 24.3 s | 1.40° | +6.3° | 8.5° |
-| **LQR v2 (best, r2)** | **1.84 s** | **57.9 s to stop** | **0.89°** | **+0.6°** | **4.4°** |
-| PP v1 (sl_pp_r1) | 18.1 s | 42.5 s | 0.66° | +1.0° | 5.7° |
-| **PP v2 (best, r1)** | **17.7 s** | **≥ 15.1 s\*** | **0.87°** | **+1.5°** | **3.8°** |
-| PID (sl_pid_r2) | 10.95 s | 49.7 s | 0.83° | +0.5° | 5.1° |
+| After the swing-up | LQR SIM | LQR RIG | PP SIM | PP RIG | PID SIM | PID RIG |
+|---|---|---|---|---|---|---|
+| Settling time to ±3° | 0.44 s | 0.44 s | 0.24 s | 0.35 s | 0.19 s | 0.37 s |
+| Overshoot | 3.0° | 3.8° | 3.0° | 3.6° | 1.8° | 2.2° |
+| Pendulum rms while holding | 0.14° | 0.76° | 0.15° | 0.95° | 0.16° | 0.74° |
+| Arm swing rms while holding | 0.8° | 4.9° | 0.7° | 4.6° | 0.8° | 4.9° |
+| Voltage rms while holding | 5.3 V | 5.5 V | 5.2 V | 5.5 V | 5.0 V | 5.5 V |
+| Longest hold | 34.5 s | 52.1 s | 34.5 s | 34.7 s | 34.5 s | 40.2 s |
 
-\* The external-mode link dropped while the pendulum was still balancing. The rig varies from run to run, so judge on several runs; see `MATLAB_LOG.md` for every run.
-
-SIMULATION, 61 s with two 1 rad/s kicks and a 1° pendulum imbalance:
-
-| Controller | Arm mean | Arm rms | Falls |
-|---|---|---|---|
-| LQR v1 / v2 | −17.6° / −4.5° | 21.4° / 13.5° | 0 / 0 |
-| PP v1 / v2 | −22.4° / −0.5° | 25.9° / 13.4° | 1 / 0 |
+- The simulation holds calmer than the rig. Its dead band is fixed and fully cancelled; the real one changes with friction and gear play.
+- One of the three LQR rig runs lost its first catch and caught again. No other run fell.
+- All specs: [Controller_Specs_Simulation_vs_Hardware](Furuta_Clean/2_MATLAB_Final/Controller_Specs_Simulation_vs_Hardware/README.md).
 
 ---
 
@@ -183,8 +170,7 @@ SIMULATION, 61 s with two 1 rad/s kicks and a 1° pendulum imbalance:
 
 ## Documentation
 
-- [HOW_TO_RUN_MANUALLY.md](FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/HOW_TO_RUN_MANUALLY.md): how to run everything.
-- [README_PID_AND_RUBRIC_CHECK.md](FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/README_PID_AND_RUBRIC_CHECK.md): PID review, rubric checklist.
-- [MATLAB_LOG.md](FURUTA_FINAL_CLEAN/FURUTA_FINAL_CLEAN/MATLAB_LOG.md): MATLAB-phase log.
+- [HOW_TO_RUN_MANUALLY.md](Furuta_Clean/2_MATLAB_Final/HOW_TO_RUN_MANUALLY.md): how to run everything.
+- [HARDWARE_COMMANDS.md](Furuta_Clean/2_MATLAB_Final/HARDWARE_COMMANDS.md): rig commands.
+- [MATLAB_LOG.md](Furuta_Clean/2_MATLAB_Final/MATLAB_LOG.md): log of every change and run.
 - [TUNING_LOG.md](esp%20coding/code_test_hybrid/TUNING_LOG.md): firmware tuning log.
-- `Rig/releases/*/README.md`: design and results of each saved controller version.

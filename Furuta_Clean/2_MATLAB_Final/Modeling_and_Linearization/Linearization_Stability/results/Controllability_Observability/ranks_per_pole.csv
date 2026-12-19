@@ -1,0 +1,11 @@
+Equilibrium,Pole,Controllability_rank,Observability_rank
+upright,0.0000,5,5
+upright,-1396.8545,5,5
+upright,-14.1005,5,5
+upright,-8.7372,5,5
+upright,13.4515,5,5
+hanging,0.0000,5,5
+hanging,-1396.8545,5,5
+hanging,-9.1247,5,5
+hanging,-0.1307+13.4759i,5,5
+hanging,-0.1307-13.4759i,5,5

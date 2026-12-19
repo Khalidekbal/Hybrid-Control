@@ -2,6 +2,26 @@
 /*
 !/.gitignore
 !/README.md
+!/Furuta_Clean/
+/Furuta_Clean/*
+!/Furuta_Clean/2_MATLAB_Final/
+!/Furuta_Clean/7_Simulation_Guide_and_Specs/
+/Furuta_Clean/7_Simulation_Guide_and_Specs/*
+!/Furuta_Clean/7_Simulation_Guide_and_Specs/measure_specs.m
+!/Furuta_Clean/7_Simulation_Guide_and_Specs/data/
+/Furuta_Clean/2_MATLAB_Final/*.bin
+/Furuta_Clean/2_MATLAB_Final/*.elf
+/Furuta_Clean/2_MATLAB_Final/*.map
+/Furuta_Clean/2_MATLAB_Final/Rig/*.bin
+/Furuta_Clean/2_MATLAB_Final/Rig/*.elf
+/Furuta_Clean/2_MATLAB_Final/Rig/*.map
+/Furuta_Clean/2_MATLAB_Final/Rig/hardware/*.bin
+/Furuta_Clean/2_MATLAB_Final/Rig/hardware/*.elf
+/Furuta_Clean/2_MATLAB_Final/Rig/hardware/*.map
+# the report itself is handed in separately; names and IDs stay off GitHub
+/Furuta_Clean/2_MATLAB_Final/Report/*.docx
+/Furuta_Clean/2_MATLAB_Final/Report/*.pdf
+/Furuta_Clean/2_MATLAB_Final/Report/team_members.csv
 !/FURUTA_FINAL_CLEAN/
 !/esp coding/
 /esp coding/*

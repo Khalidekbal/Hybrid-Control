@@ -1,0 +1,30 @@
+mark
+save onefile_hand_check
+mark
+mark
+save onefile_hand_check2
+fprintf('CAL arm %g pen %g run %g | gains %s %s | src %s\n',hwArmCal,hwPenCal,hwRun,get_param('furuta_esp32/arm cal','Gain'),get_param('furuta_esp32/pen cal','Gain'),strjoin(regexp(get_param('furuta_esp32','CustomSourceCode'),'#define \w+ \d+','match'),', '))
+mark
+save onefile_hand_check3
+hwRun = 0;
+hwMode = 1;
+hwZero = hwZero + 1;
+mark
+hwRun = 1;
+hwRun = 0;
+save onefile_lqr_r1
+hwRun = 0;
+hwMode = 2;
+hwZero = hwZero + 1;
+mark
+hwRun = 1;
+hwRun = 0;
+save onefile_pp_r1
+hwRun = 0;
+hwMode = 3;
+hwZero = hwZero + 1;
+mark
+hwRun = 1;
+hwRun = 0;
+save onefile_pid_r1
+quit

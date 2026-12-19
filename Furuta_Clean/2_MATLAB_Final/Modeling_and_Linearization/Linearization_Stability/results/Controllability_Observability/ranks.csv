@@ -1,0 +1,3 @@
+Equilibrium,States,Controllability_rank,Observability_rank_both_encoders,Observability_rank_theta0_only,Observability_rank_theta1_only
+upright,5,5,5,5,4
+hanging,5,5,5,5,4

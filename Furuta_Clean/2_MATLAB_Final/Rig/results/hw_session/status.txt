@@ -1,0 +1,5 @@
+20:01:12  sim=external  tBoard=913.18  markT=837.13
+raw now   arm       44 pen      -39 estop 0 duty 0 in1 0 in2 0
+raw mark  arm min      -92 max      160 | pen min    -5725 max     3368 | estop max 0 | duty max 255 | in1 max 1 in2 max 1
+log now   th0    1.20 dth0    0.00 th1  -174.45 dth1   -0.37 ref   3.43 u   0.00 E -1.9947 state 0 mode 3
+log mark  th0 min  -31.52 max   29.12 | th1 min  -180.00 max   179.85 | u min -12.00 max  12.00 | states [0 1 2]
