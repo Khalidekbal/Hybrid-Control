@@ -485,7 +485,7 @@ p('The CAD models find the STEP files inside the project folder, so they open on
 
 h1('Appendix B. Reproducing the results')
 p('The software is MATLAB R2026a with Simulink, Stateflow, Simscape, Simscape Multibody, Simscape Electrical, Control System Toolbox, Embedded Coder and the Arduino support package with ESP32.')
-h2('B.1 Start here: run_all.m')
+h2('B.1 Simulation: start with run_all.m')
 p('`run_all.m` is the only file that has to be started. Download the project from GitHub (Appendix A), open the folder `2_MATLAB_Final` in MATLAB and run it. It adds the paths, loads the parameters, prints the gains and shows this menu:')
 code("""run_all                  % set-up, then the menu. run_all(2) goes straight to option 2
   1  Simulate one controller and watch it in the dashboard      SIMULATION
@@ -496,7 +496,7 @@ code("""run_all                  % set-up, then the menu. run_all(2) goes straig
   6  Replay the best rig runs
   7  Open the two main models (simulation and ESP32)
   8  Settling time and specs, simulation against hardware""")
-h2('B.2 Simulation from the command line')
+p('The same steps from the command line:')
 code("""cd Furuta_Clean/2_MATLAB_Final
 run_all(0)                       % paths and parameters only
 L = design_lqr();                % LQR gain and poles
@@ -505,9 +505,9 @@ S = run_simple_sim(1);           % 1 LQR, 2 PP, 3 PID. SIMULATION
 opt = struct('tEnd',31,'pushes',[18 20 .05; 24 40 .05]);
 S2 = run_simple_sim(1,opt);      % with the two pushes of Section 20
 furuta_dashboard(S)              % replay in the dashboard""")
-h2('B.3 Rig')
+h2('B.2 Rig')
 steps('Motor power off, USB connected. Run `run_all` and choose 5 to load the program onto the ESP32, then 4 for the live dashboard.', 'Press Connect. Turn both joints by hand and press the E-stop to check the signals.', 'Centre the arm on its mark and let the pendulum hang still. Press Zero.', 'Motor power on, one hand on the switch, everyone clear of the arm.', 'Choose the controller and press Go. Press Stop to end the run and Save log to keep the data.')
-h2('B.4 Figures and tables')
+h2('B.3 Figures and tables')
 bl('`make_report_figures.m`, `make_stability_figures.m`, `make_closed_loop_figures.m`: plots and data files.', '`make_controller_specs.m` and `make_specs_workbook.py`: settling tables and Excel workbook.', '`build_final_report.py`: reads these data and writes this document.')
 
 h1('Appendix C. Reading the hardware evidence')
