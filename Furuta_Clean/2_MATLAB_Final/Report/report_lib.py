@@ -68,7 +68,7 @@ class Report:
         st('List Bullet', 12, INK, after=3); st('List Number', 12, INK, after=3)
         for n, (b, ind, aft) in {'toc 1': (True, 0, 1), 'toc 2': (False, .6, 0)}.items():
             x = d.styles.add_style(n, 1) if n not in [q.name for q in d.styles] else d.styles[n]
-            x.base_style = d.styles['Normal']; x.font.size = Pt(10.5); x.font.bold = b; x.paragraph_format.left_indent = Cm(ind); x.paragraph_format.space_after = Pt(aft); x.paragraph_format.space_before = Pt(3 if b else 0); x.paragraph_format.line_spacing = 1
+            x.base_style = d.styles['Normal']; x.font.size = Pt(10.5); x.font.bold = b; x.paragraph_format.left_indent = Cm(ind); x.paragraph_format.space_after = Pt(aft); x.paragraph_format.space_before = Pt(2 if b else 0); x.paragraph_format.line_spacing = 1
             x.paragraph_format.tab_stops.add_tab_stop(Cm(W), 2, 1)
         # header
         h = sec.header; p = h.paragraphs[0]; p.paragraph_format.space_after = Pt(10); p.paragraph_format.line_spacing = 1
